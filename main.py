@@ -2,9 +2,6 @@ import sys
 from questions import ask_questions
 from teactionary import open_teactionary
 
-class Question:
-    ...
-
 
 def main():
     while True:
