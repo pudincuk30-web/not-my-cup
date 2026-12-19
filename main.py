@@ -5,7 +5,7 @@ class Question:
 def main():
     while True:
         greet_user()
-        choice = int(input("Input 1, 2 , or 3: ").strip)
+        choice = int(input("Input 1, 2 , or 3: ").strip())
 
 
 
