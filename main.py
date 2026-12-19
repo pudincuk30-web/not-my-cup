@@ -1,3 +1,7 @@
+import sys
+from questions import ask_questions
+from teactionary import open_teactionary
+
 class Question:
     ...
 
@@ -7,6 +11,13 @@ def main():
         greet_user()
         choice = int(input("Input 1, 2 , or 3: ").strip())
 
+        match choice:
+            case 1:
+                ask_questions()
+            case 2:
+                open_teactionary()
+            case 3:
+                sys.exit("Program exitted successfully")
 
 
 def greet_user():
@@ -17,6 +28,6 @@ def greet_user():
     print("1. Find your tea type")
     print("2. Enter the teactionary")
     print("3. Exit")
-
+    
 if __name__ == "__main__":
     main()
