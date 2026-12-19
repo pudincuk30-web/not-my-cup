@@ -1,8 +1,12 @@
-
+class Question:
+    ...
 
 
 def main():
-    greet_user()
+    while True:
+        greet_user()
+        choice = int(input("Input 1, 2 , or 3: ").strip)
+
 
 
 def greet_user():
