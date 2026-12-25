@@ -31,7 +31,7 @@ class Question:
     def set_weight(self, weighted, weight):
         if type(weighted) != str:
             raise TypeError(f"weighted is not a str, got {type(weighted)} instead")
-        if type(weight) != int or type(weight) != float:
+        if type(weight) != int and type(weight) != float:
             raise TypeError(f"weight must be an int OR a float. Got {type(weight)} instead")
         
         for options in self.weighted:
