@@ -7,6 +7,7 @@ def make_correct_structure(*args):
         arg_list.append({"option": option, "score": 0, "weight" : 0})
     return arg_list
 
+
 def test_correct_initialization():
     question1 = Question("a", "b", "c", "d", "e")
     correct_structure = make_correct_structure("a", "b", "c", "d", "e")
@@ -20,3 +21,24 @@ def test_too_much_options():
     with pytest.raises(ValueError):
         Question("wt", "ge", "yt", "ot", "bt", "puerht")
 
+def test_positive_weight_assign():
+    question1 = Question("a", "b", "c", "d", "e")
+    question1.set_weight("a", 2)
+    assert question1.weighted[1] == {"option" : "a","score" : 0, "weight" : 2,}
+
+def test_negative_weight_assign():
+    question1 = Question("a", "b", "c", "d", "e")
+    question1.set_weight("a", -2)
+    assert question1.weighted[1] == {"option" : "a","score" : 0, "weight" : -2,}
+
+def test_float_weight_assign():
+    question1 = Question("a", "b", "c", "d", "e")
+    question1.set_weight("a", -2.5)
+    assert question1.weighted[1] == {"option" : "a","score" : 0, "weight" : -2.5,}
+    question1.set_weight("a", 2.5)
+    assert question1.weighted[1] == {"option" : "a", "score" : 0, "weight" :2.5,}        
+
+def test_str_weight_assign():
+    question1 = Question("a", "b", "c", "d", "e")    
+    with pytest.raises(TypeError):
+        question1.set_weight("a", "ok")
