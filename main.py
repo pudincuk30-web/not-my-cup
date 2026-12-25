@@ -1,5 +1,5 @@
 import sys
-from questions import ask_questions
+from questions import Question
 from teactionary import open_teactionary
 
 
@@ -25,6 +25,8 @@ def greet_user():
     print("1. Find your tea type")
     print("2. Enter the teactionary")
     print("3. Exit")
+
+def ask_questions():
     
 if __name__ == "__main__":
     main()

@@ -6,6 +6,7 @@ class Question:
                       option4: 0,
                       option5 : 0
                       }
+        self.question = ""
 
         @property
         def score(self):
@@ -13,8 +14,7 @@ class Question:
 
         @score.setter
         def scores(self):
-            if len(self.scores) != 5:
-                raise ValueError("Inputted options not equal to five")
-            elif isinstance(self.scores, dict):
+            if isinstance(self.scores, dict):
                 raise TypeError("Inputted options is not a dictionary")
-            
+
+        
