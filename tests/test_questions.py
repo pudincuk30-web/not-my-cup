@@ -10,7 +10,7 @@ def make_correct_structure(*args):
 def test_correct_initialization():
     question1 = Question("a", "b", "c", "d", "e")
     correct_structure = make_correct_structure("a", "b", "c", "d", "e")
-    assert question1.score == correct_structure
+    assert question1.weighted == correct_structure
 
 def test_insufficient_options():
     with pytest.raises(ValueError):
