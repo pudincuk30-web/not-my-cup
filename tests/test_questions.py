@@ -24,19 +24,19 @@ def test_too_much_options():
 def test_positive_weight_assign():
     question1 = Question("a", "b", "c", "d", "e")
     question1.set_weight("a", 2)
-    assert question1.weighted[1] == {"option" : "a","score" : 0, "weight" : 2,}
+    assert question1.weighted[0] == {"option" : "a","score" : 0, "weight" : 2,}
 
 def test_negative_weight_assign():
     question1 = Question("a", "b", "c", "d", "e")
     question1.set_weight("a", -2)
-    assert question1.weighted[1] == {"option" : "a","score" : 0, "weight" : -2,}
+    assert question1.weighted[0] == {"option" : "a","score" : 0, "weight" : -2,}
 
 def test_float_weight_assign():
     question1 = Question("a", "b", "c", "d", "e")
     question1.set_weight("a", -2.5)
-    assert question1.weighted[1] == {"option" : "a","score" : 0, "weight" : -2.5,}
+    assert question1.weighted[0] == {"option" : "a","score" : 0, "weight" : -2.5,}
     question1.set_weight("a", 2.5)
-    assert question1.weighted[1] == {"option" : "a", "score" : 0, "weight" :2.5,}        
+    assert question1.weighted[0] == {"option" : "a", "score" : 0, "weight" :2.5,}        
 
 def test_str_weight_assign():
     question1 = Question("a", "b", "c", "d", "e")    
