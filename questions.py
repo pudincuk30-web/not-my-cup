@@ -1,6 +1,6 @@
 class Question:
     def __init__(self, *args):
-        self.score = args
+        self.weighted = args
         self.question = ""
 
     @staticmethod
@@ -11,11 +11,11 @@ class Question:
                 }
 
     @property
-    def score(self):
+    def weighted(self):
         return self._score
 
-    @score.setter
-    def score(self,options):
+    @weighted.setter
+    def weighted(self,options):
         score_list = []
         for option in options:
             if isinstance(option, str):
@@ -27,6 +27,17 @@ class Question:
             raise ValueError(f"Not enough arguments for instance attribute score. Needed 5, got{len(score_list)}")
 
         self._score = score_list
+
+    def set_weight(self, weighted, weight):
+        if type(weighted) != str:
+            raise TypeError(f"weighted is not a str, got {type(weighted)} instead")
+        if type(weight) != int or type(weight) != float:
+            raise TypeError(f"weight must be an int OR a float. Got {type(weight)} instead")
+        
+        for options in self.weighted:
+            if weighted == options["option"]:
+                print("found")
+                options["weight"] = weight
 
 
         

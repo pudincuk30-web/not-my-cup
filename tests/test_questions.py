@@ -19,3 +19,4 @@ def test_insufficient_options():
 def test_too_much_options():
     with pytest.raises(ValueError):
         Question("wt", "ge", "yt", "ot", "bt", "puerht")
+
