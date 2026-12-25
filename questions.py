@@ -3,30 +3,30 @@ class Question:
         self.score = args
         self.question = ""
 
-        @staticmethod
-        def make_dict(opt):
-            return {"option" : opt,
-                    "score" : 0,
-                    "weight" : 0,
-                    }
+    @staticmethod
+    def make_dict(opt):
+        return {"option" : opt,
+                "score" : 0,
+                "weight" : 0,
+                }
 
-        @property
-        def score(self):
-            return self._score
+    @property
+    def score(self):
+        return self._score
 
-        @score.setter
-        def score(self):
-            score_list = []
-            for option in self._score:
-                if isinstance(option, str):
-                    score_list.append(make_dict(option))
-                else:
-                    raise TypeError(f"Element not a string, got {type(option)} instead")
+    @score.setter
+    def score(self,options):
+        score_list = []
+        for option in options:
+            if isinstance(option, str):
+                score_list.append(self.make_dict(option))
+            else:
+                raise TypeError(f"Element not a string, got {type(option)} instead")
                 
-            if len(score_list) != 5:
-                raise ValueError(f"Not enough arguments for instance attribute score. Needed 5, got{len(score_list)}")
+        if len(score_list) != 5:
+            raise ValueError(f"Not enough arguments for instance attribute score. Needed 5, got{len(score_list)}")
 
-            self._score = score_list
+        self._score = score_list
 
 
         
