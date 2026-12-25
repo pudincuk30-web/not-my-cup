@@ -1,14 +1,21 @@
 import pytest
 from questions import Question
 
+def make_correct_structure(*args):
+    arg_list = []
+    for option in args:
+        arg_list.append({"option": option, "score": 0, "weight" : 0})
+    return arg_list
+
 def test_correct_initialization():
-    question1 = Question("wt", "gt", "yt", "ot", "bt")
-    assert question1.scores == {"wt": 0, "gt": 0, "yt" : 0, "ot" : 0, "bt" : 0}
+    question1 = Question("a", "b", "c", "d", "e")
+    correct_structure = make_correct_structure("a", "b", "c", "d", "e")
+    assert question1.score == correct_structure
 
 def test_insufficient_options():
-    with pytest.raises(TypeError):
-        question1 = Question("wt")
+    with pytest.raises(ValueError):
+        Question("wt")
 
 def test_too_much_options():
-    with pytest.raises(TypeError):
-        question1 = Question("wt", "ge", "yt", "ot", "bt", "puerht")
+    with pytest.raises(ValueError):
+        Question("wt", "ge", "yt", "ot", "bt", "puerht")
