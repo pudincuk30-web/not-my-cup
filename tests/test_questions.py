@@ -56,3 +56,18 @@ def test_score_set_int_1():
     assert question1.weighted[0]["score"] == 2
     assert question1.weighted[4]["score"] == -1
 
+def test_score_set_float():
+    question1 = Question.debug_dummy_object()
+    with pytest.raises(ValueError):
+        question1.set_score(2.5)
+
+def test_score_set_str():
+    question1 = Question.debug_dummy_object()
+    with pytest.raises(ValueError):
+        question1.set_score("2")
+
+def test_score_set_out_of_range():
+    question1 = Question.debug_dummy_object()
+    with pytest.raises(ValueError):
+        question1.set_score(0)
+        question1.set_score(6)
