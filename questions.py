@@ -38,7 +38,7 @@ class Question:
             if weighted == options["option"]:
                 options["weight"] = weight
 
-    def calculate_score(self, answer):
+    def set_score(self, answer):
         if type(answer) != int:
             raise ValueError("Answer must be an interger!")
 
@@ -47,7 +47,10 @@ class Question:
 
         for element in self.weighted:
             if element["weight"] != 0:
-                element["score"] = element["weight"] - (answer - 1)
+                if element["weight"] > 0:
+                    element["score"] = element["weight"] - (answer - 1)
+                elif element["weight"] < 0:
+                    element["score"] = element["weight"] + (answer - 1)
 
         
 
