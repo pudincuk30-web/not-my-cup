@@ -13,6 +13,19 @@ def test_correct_initialization():
     correct_structure = make_correct_structure("a", "b", "c", "d", "e")
     assert question1.weighted == correct_structure
 
+def test_list_initialization():
+    question1 = Question(["a","b","c","d","e"])
+    correct_structure = make_correct_structure("a", "b", "c", "d", "e")
+    assert question1.weighted == correct_structure
+
+def test_list_int_initialization():
+    with pytest.raises(TypeError):
+        Question([1,2,3,4,5])
+
+def test_list_insufficient_initialization():
+    with pytest.raises(ValueError):
+        Question(["a"])
+
 def test_insufficient_options():
     with pytest.raises(ValueError):
         Question("wt")
