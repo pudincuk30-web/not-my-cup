@@ -67,3 +67,14 @@ class Question:
         question1.set_weight("a", 2)
         question1.set_weight("e", -1)
         return question1
+
+    @staticmethod
+    def fetch_weighted_list(obj):
+        weighted_list = []
+        for weighted in obj.weighted:
+            weighted_list.append(weighted["option"])
+        return weighted_list
+
+    @staticmethod
+    def fetch_weighted_object(obj):
+        return Question(Question.fetch_weighted_list(obj))
