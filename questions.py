@@ -36,14 +36,9 @@ class Question:
         
         for options in self.weighted:
             if weighted == options["option"]:
-                print("found")
                 options["weight"] = weight
 
     def calculate_score(self, answer):
-        # user calls method with answer as argument
-        # answer must be from 1-5
-        # if answer is not three then:
-        # for each score inside weighted , add in weight - (answer - 1)
         if type(answer) != int:
             raise ValueError("Answer must be an interger!")
 
