@@ -51,6 +51,12 @@ class Question:
                     element["score"] = element["weight"] - (answer - 1)
                 elif element["weight"] < 0:
                     element["score"] = element["weight"] + (answer - 1)
+    @staticmethod
+    def debug_dummy_object():
+        question1 = Question("a", "b", "c", "d", "e")
+        question1.set_weight("a", 2)
+        question1.set_weight("e", -1)
+        return question1
 
         
 
