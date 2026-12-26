@@ -84,3 +84,12 @@ def test_score_set_out_of_range():
     with pytest.raises(ValueError):
         question1.set_score(0)
         question1.set_score(6)
+
+def test_copy_options():
+    question1 = Question.debug_dummy_object()
+    assert Question.fetch_weighted_list(question1) == ["a", "b", "c", "d", "e"]
+
+def test_copy_instance():
+    question1 = Question.debug_dummy_object()
+    question2 = Question.fetch_weighted_object(question1)
+    assert Question.fetch_weighted_list(question1) == Question.fetch_weighted_list(question2)
