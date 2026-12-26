@@ -39,6 +39,22 @@ class Question:
                 print("found")
                 options["weight"] = weight
 
+    def calculate_score(self, answer):
+        # user calls method with answer as argument
+        # answer must be from 1-5
+        # if answer is not three then:
+        # for each score inside weighted , add in weight - (answer - 1)
+        if type(answer) != int:
+            raise ValueError("Answer must be an interger!")
+
+        if answer not in (1,2,3,4,5):
+            raise ValueError(f"Answer not in range of one to five(got {answer} instead)")
+
+        for element in self.weighted:
+            if element["weight"] != 0:
+                element["score"] = element["weight"] - (answer - 1)
+
+        
 
         
 
