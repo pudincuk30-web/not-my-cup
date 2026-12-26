@@ -45,17 +45,14 @@ def test_str_weight_assign():
 
 
 def test_score_set_int_4():
-    question1 = Question("a", "b", "c", "d", "e")
-    question1.set_weight("a", 2)
-    question1.set_weight("e", -1)
+    question1 = Question.debug_dummy_object()
     question1.set_score(4)
     assert question1.weighted[0]["score"] == -1
     assert question1.weighted[4]["score"] == 2
 
 def test_score_set_int_1():
-    question1 = Question("a", "b", "c", "d", "e")
-    question1.set_weight("a", 2)
-    question1.set_weight("e", -1)
+    question1 = Question.debug_dummy_object()
     question1.set_score(1)
     assert question1.weighted[0]["score"] == 2
     assert question1.weighted[4]["score"] == -1
+
