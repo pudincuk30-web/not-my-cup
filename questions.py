@@ -18,11 +18,13 @@ class Question:
     @weighted.setter
     def weighted(self, options):
         score_list = []
+        if len(options) == 1 and type(options[0]) == list:
+            options = options[0]
         for option in options:
             if isinstance(option, str):
                 score_list.append(self.make_dict(option))
             else:
-                raise TypeError(f"Element not a string, got {type(option)} instead")
+                raise TypeError(f"Element not a string, nor a list got {type(option)} instead")
 
         if len(score_list) != 5:
             raise ValueError(
