@@ -90,8 +90,9 @@ def test_copy_options():
 
 def test_copy_instance():
     question1 = Question.debug_dummy_object()
+    question1.set_weight("a",2)
     question2 = Question.fetch_weighted_object(question1)
-    assert Question.fetch_weighted_list(question1) == Question.fetch_weighted_list(question2)
+    assert question1 == Question.fetch_weighted_list(question2)
 
 
 def test_sum_instances():
