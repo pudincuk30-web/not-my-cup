@@ -92,7 +92,7 @@ def test_copy_instance():
     question1 = Question.debug_dummy_object()
     question1.set_weight("a",2)
     question2 = Question.fetch_weighted_object(question1)
-    assert question1 == Question.fetch_weighted_list(question2)
+    assert question1 == Question.fetch_weighted_object(question2)
 
 
 def test_sum_instances():
@@ -113,7 +113,7 @@ def test_sum_list():
     q2.set_score(5)
     q_list = [q1,q2]
     sum = Question.sum(q_list)
-    sum_tester = Question.debug_dummy_object()
+    sum_tester = Question.fetch_weighted_object(q1)
     sum_tester.weighted[0]["score"] -= (3-1)
     sum_tester.weighted[-1]["score"] += (5 - 1)
     assert sum_tester.weighted == sum.weighted
