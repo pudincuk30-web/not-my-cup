@@ -78,3 +78,17 @@ class Question:
     @staticmethod
     def fetch_weighted_object(obj):
         return Question(Question.fetch_weighted_list(obj))
+
+    @staticmethod
+    def sum(*args):
+        if len(args) == 1 and type[args[0]] == list:
+            sum_arg = args[0][0]
+            arg_list = args[0][1:]
+        else:
+            sum_arg = args[0]
+            arg_list = args[1:]
+        
+        for object in arg_list:
+            for key in object:
+                sum_arg[key] += arg_list[key]
+            
