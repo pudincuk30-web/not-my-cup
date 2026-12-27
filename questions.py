@@ -1,4 +1,4 @@
-from copy import copy
+from copy import deepcopy
 class Question:
     def __init__(self, *args):
         self.weighted = args
@@ -79,7 +79,7 @@ class Question:
     @staticmethod
     def sum(*args):
         if len(args) == 1 and isinstance(args[0], list):
-            sum_arg = copy(args[0][0])
+            sum_arg = deepcopy(args[0][0])
             arg_list = args[0][1:]
         else:
             sum_arg = args[0]
@@ -89,12 +89,13 @@ class Question:
             for idx, ele in enumerate(object.weighted):
                 sum_arg.weighted[idx]["score"] += ele["score"]
 
+        return sum_arg
+
     # @staticmethod
     # def subtract(obj1, obj2):
     #     for weighteds in obj1.weighted:
     #         for idx, ele in enumerate(weighteds):
     #             ele["score"] -= obj2.weighteds[0][idx]["score"]
-    #     return obj1
     
         
 
