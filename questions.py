@@ -1,9 +1,28 @@
 from copy import deepcopy
 
 class Question:
+    """Methods that are related to calculating scores on a form
+
+    Public Methods:
+    __init__(self, *args),
+    make_dict(opt),
+    set_weight(self, weighted, weight),
+    set_score(self,answer),
+    debug_dummy_object(),
+    fetch_weighted_list(obj),
+    sum(*args),
+    subtract(obj1, obj2),
+    __add__(self,other),
+    __sub__(self,other)
     """
-    """
+
     def __init__(self, *args):
+        """Initialize a new Question object.
+        
+        Keyword arguments:
+        self -- reference to the instance
+        args -- must contain an ordered iterable with 5 string elements inside of it
+        """
         self.weighted = args
         self.question = ""
 
@@ -17,25 +36,26 @@ class Question:
 
     @property
     def weighted(self):
-        return self._score
+        """ for self.weighted."""
+        return self._weighted
 
     @weighted.setter
     def weighted(self, options):
-        score_list = []
+        weighted_list = []
         if len(options) == 1 and type(options[0]) == list:
             options = options[0]
         for option in options:
             if isinstance(option, str):
-                score_list.append(self.make_dict(option))
+                weighted_list.append(self.make_dict(option))
             else:
                 raise TypeError(f"Element not a string, nor a list got {type(option)} instead")
 
-        if len(score_list) != 5:
+        if len(weighted_list) != 5:
             raise ValueError(
-                f"Not enough arguments for instance attribute score. Needed 5, got{len(score_list)}"
+                f"Not enough arguments for instance attribute score. Needed 5, got{len(weighted_list)}"
             )
 
-        self._score = score_list
+        self._weighted = weighted_list
 
     def set_weight(self, weighted, weight):
         if type(weighted) != str:
