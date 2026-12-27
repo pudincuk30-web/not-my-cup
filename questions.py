@@ -87,11 +87,7 @@ class Question:
         
         for object in arg_list:
             for idx, ele in enumerate(object.weighted):
-                # print(f"obj 1: {sum_arg.weighted[idx]}")
-                # print(f"obj 2: {ele}")
-                # print(f"{sum_arg.weighted[idx]["score"]} + {ele["score"]}")
                 sum_arg.weighted[idx]["score"] += ele["score"]
-                # print(f"newarg: {sum_arg.weighted}")
 
     # @staticmethod
     # def subtract(obj1, obj2):
