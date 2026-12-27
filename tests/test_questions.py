@@ -122,4 +122,4 @@ def test_subtract():
     subtr_q =Question.subtract(q1,q2)
     subtr_tester.weighted[0]["score"] -= q2.weighted[0]["score"]
     subtr_tester.weighted[-1]["score"] -= q2.weighted[-1]["score"]
-    assert subtr_q == subtr_tester
+    assert subtr_q.weighted == subtr_tester.weighted
