@@ -123,3 +123,20 @@ def test_subtract():
     subtr_tester.weighted[0]["score"] -= q2.weighted[0]["score"]
     subtr_tester.weighted[-1]["score"] -= q2.weighted[-1]["score"]
     assert subtr_q.weighted == subtr_tester.weighted
+
+def test_overload_add():
+    q1 = Question.debug_dummy_object()
+    q2 = Question.debug_dummy_object()
+    q1.set_score(3)
+    q2.set_score(5)
+    sum = q1 + q2
+    assert Question.sum(q1,q2).weighted == sum.weighted
+
+def test_overload_sub():
+    q1 = Question.debug_dummy_object()
+    q2 = Question.debug_dummy_object()
+    q1.set_score(3)
+    q2.set_score(5)
+    sub = q1 - q2
+    assert Question.subtract(q1,q2).weighted == sub.weighted
+
