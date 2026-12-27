@@ -1,5 +1,8 @@
 from copy import deepcopy
+
 class Question:
+    """
+    """
     def __init__(self, *args):
         self.weighted = args
         self.question = ""
@@ -85,8 +88,8 @@ class Question:
             sum_arg = args[0]
             arg_list = args[1:]
         
-        for object in arg_list:
-            for idx, ele in enumerate(object.weighted):
+        for arg_object in arg_list:
+            for idx, ele in enumerate(arg_object.weighted):
                 sum_arg.weighted[idx]["score"] += ele["score"]
 
         return sum_arg
