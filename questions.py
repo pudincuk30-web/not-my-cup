@@ -89,6 +89,7 @@ class Question:
             arg_list = args[1:]
         
         for object in arg_list:
-            for key in object:
-                sum_arg[key] += arg_list[key]
+            for ele in object.weighted:
+                for key in ele:
+                    sum_arg.weighted[ele][key] += object.weighted[ele][key]
             
