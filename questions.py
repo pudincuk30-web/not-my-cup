@@ -81,7 +81,8 @@ class Question:
 
     @staticmethod
     def sum(*args):
-        if len(args) == 1 and type[args[0]] == list:
+        if len(args) == 1 and isinstance(args[0], list):
+            print("list detected")
             sum_arg = args[0][0]
             arg_list = args[0][1:]
         else:
