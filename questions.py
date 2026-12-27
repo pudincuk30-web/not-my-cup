@@ -89,7 +89,8 @@ class Question:
             arg_list = args[1:]
         
         for object in arg_list:
-            for ele in object.weighted:
-                for key in ele:
-                    sum_arg.weighted[ele][key] += object.weighted[ele][key]
+            for idx, ele in enumerate(object.weighted):
+                sum_arg.weighted[idx]["score"] += ele["score"]
+
+        return sum_arg
             

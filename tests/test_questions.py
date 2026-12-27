@@ -7,7 +7,6 @@ def make_correct_structure(*args):
         arg_list.append({"option": option, "score": 0, "weight" : 0})
     return arg_list
 
-
 def test_correct_initialization():
     question1 = Question("a", "b", "c", "d", "e")
     correct_structure = make_correct_structure("a", "b", "c", "d", "e")
@@ -100,3 +99,7 @@ def test_sum_instances():
     q1.set_score(3)
     q2.set_score(5)
     sum = Question.sum(q1,q2)
+    sum_tester = Question.debug_dummy_object()
+    sum_tester.weighted[0]["score"] -= (3-1)
+    sum_tester.weighted[-1]["score"] += (5 - 1)
+    assert sum_tester.weighted == sum.weighted
