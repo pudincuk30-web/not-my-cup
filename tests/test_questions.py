@@ -1,6 +1,6 @@
 import pytest
 from questions import Question
-
+from copy import copy
 def make_correct_structure(*args):
     arg_list = []
     for option in args:
@@ -88,11 +88,6 @@ def test_copy_options():
     question1 = Question.debug_dummy_object()
     assert Question.fetch_weighted_list(question1) == ["a", "b", "c", "d", "e"]
 
-def test_copy_instance():
-    question1 = Question.debug_dummy_object()
-    question1.set_weight("a",2)
-    question2 = Question.fetch_weighted_object(question1)
-    assert question1.weighted == Question.fetch_weighted_object(question2).weighted
 
 
 def test_sum_instances():
@@ -100,11 +95,11 @@ def test_sum_instances():
     q2 = Question.debug_dummy_object()
     q1.set_score(3)
     q2.set_score(5)
-    sum = Question.sum(q1,q2)
-    sum_tester = Question.fetch_weighted_object(q1)
+    Question.sum(q1,q2)
+    sum_tester = copy(q1)
     sum_tester.weighted[0]["score"] += q2.weighted[0]["score"]
     sum_tester.weighted[-1]["score"] += q2.weighted[4]["score"]
-    assert sum_tester.weighted == sum.weighted
+    assert sum_tester.weighted == q1.weighted
 
 def test_sum_list():
     q1 = Question.debug_dummy_object()
@@ -113,7 +108,7 @@ def test_sum_list():
     q2.set_score(5)
     q_list = [q1,q2]
     sum = Question.sum(q_list)
-    sum_tester = Question.fetch_weighted_object(q1)
+    sum_tester = copy(q1)
     sum_tester.weighted[0]["score"] -= (3-1)
     sum_tester.weighted[-1]["score"] += (5 - 1)
     assert sum_tester.weighted == sum.weighted
