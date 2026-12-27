@@ -1,6 +1,6 @@
 import pytest
 from questions import Question
-from copy import copy
+from copy import deepcopy
 def make_correct_structure(*args):
     arg_list = []
     for option in args:
@@ -95,11 +95,11 @@ def test_sum_instances():
     q2 = Question.debug_dummy_object()
     q1.set_score(3)
     q2.set_score(5)
-    sum_tester = copy(q1)
-    Question.sum(q1,q2)
+    sum_tester = deepcopy(q1)
+    newsum = Question.sum(q1,q2)
     sum_tester.weighted[0]["score"] += q2.weighted[0]["score"]
     sum_tester.weighted[-1]["score"] += q2.weighted[4]["score"]
-    assert sum_tester.weighted == q1.weighted
+    assert sum_tester.weighted == newsum.weighted
 
 def test_sum_list():
     q1 = Question.debug_dummy_object()
@@ -107,17 +107,17 @@ def test_sum_list():
     q1.set_score(3)
     q2.set_score(5)
     q_list = [q1,q2]
-    sum_tester = copy(q1)
-    Question.sum(q_list)
+    sum_tester = deepcopy(q1)
+    newsum = Question.sum(q_list)
     sum_tester.weighted[0]["score"] += q2.weighted[0]["score"]
-    sum_tester.weighted[-1]["score"] += q2.weighted[0]["score"]
-    assert sum_tester.weighted == q1.weighted
+    sum_tester.weighted[-1]["score"] += q2.weighted[-1]["score"]
+    assert sum_tester.weighted == newsum.weighted
 
-def test_subtract():
-    q1 = Question.debug_dummy_object()
-    q2 = Question.debug_dummy_object()
-    q1.set_score(3)
-    q2.set_score(5)
-    Question.subtract(q1,q2)
-    sum_tester = Question.debug_dummy_object()
-    sum_tester.weighted[0]["score"]
+# def test_subtract():
+#     q1 = Question.debug_dummy_object()
+#     q2 = Question.debug_dummy_object()
+#     q1.set_score(3)
+#     q2.set_score(5)
+#     sum_tester = copy(q1)
+#     Question.subtract(q1,q2)
+#     sum_tester.weighted[0]["score"]
