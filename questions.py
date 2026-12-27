@@ -96,7 +96,7 @@ class Question:
         subtracted_obj = deepcopy(obj1)
         for weighteds in subtracted_obj.weighted:
             for idx, ele in enumerate(weighteds):
-                ele["score"] -= subtracted_obj.weighteds[0][idx]["score"]
+                ele["score"] -= obj2.weighteds[0][idx]["score"]
 
         return subtracted_obj
     
