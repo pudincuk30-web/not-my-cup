@@ -99,7 +99,12 @@ class Question:
             weighteds["score"] -= obj2.weighted[idx]["score"]
 
         return subtracted_obj
-    
+
+    def __add__(self, other):
+        return sum(self,other)
+
+    def __sub__(self,other):
+        return self.subtract(self,other)
         
 
             
