@@ -94,9 +94,9 @@ class Question:
     @staticmethod
     def subtract(obj1, obj2):
         subtracted_obj = deepcopy(obj1)
-        for weighteds in subtracted_obj.weighted:
-            for idx, ele in enumerate(weighteds):
-                ele["score"] -= obj2.weighteds[0][idx]["score"]
+        for idx, weighteds in enumerate(subtracted_obj.weighted):
+            print(weighteds)
+            weighteds["score"] -= obj2.weighted[idx]["score"]
 
         return subtracted_obj
     
