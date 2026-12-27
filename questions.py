@@ -1,3 +1,4 @@
+from copy import deepcopy
 class Question:
     def __init__(self, *args):
         self.weighted = args
@@ -77,7 +78,7 @@ class Question:
 
     @staticmethod
     def fetch_weighted_object(obj):
-        return Question(Question.fetch_weighted_list(obj))
+        return deepcopy(obj)
 
     @staticmethod
     def sum(*args):
@@ -93,4 +94,14 @@ class Question:
                 sum_arg.weighted[idx]["score"] += ele["score"]
 
         return sum_arg
+
+    @staticmethod
+    def subtract(obj1, obj2):
+        for weighteds in obj1.weighted:
+            for idx, ele in enumerate(weighteds):
+                ele["score"] -= obj2.weighteds[0][idx]["score"]
+        return obj1
+    
+        
+
             
