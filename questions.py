@@ -101,7 +101,7 @@ class Question:
         return subtracted_obj
 
     def __add__(self, other):
-        return sum(self,other)
+        return self.sum(self,other)
 
     def __sub__(self,other):
         return self.subtract(self,other)
