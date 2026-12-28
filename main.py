@@ -45,7 +45,11 @@ def confirm_quiz():
 
 
 def ask_questions():
-    pass
+    with open("questions.csv", newline= "") as csvfile:
+        questions = csv.reader(csvfile)
+        for row in questions:
+            print(f"1. {row}")
+            print("{:^70}".format("5 4 3 2 1"))
 
     
 if __name__ == "__main__":
