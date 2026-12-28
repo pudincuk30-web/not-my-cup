@@ -1,4 +1,5 @@
 import sys
+import csv
 from questions import Question
 from teactionary import open_teactionary
 
@@ -10,7 +11,8 @@ def main():
 
         match choice:
             case 1:
-                ask_questions()
+                if confirm_quiz() == True:
+                    ask_questions()
             case 2:
                 open_teactionary()
             case 3:
@@ -26,7 +28,25 @@ def greet_user():
     print("2. Enter the teactionary")
     print("3. Exit")
 
+def confirm_quiz():
+    while True:
+        print("\nWelcome to the tea quiz! \nThere will be ten questions which you will answer \nwith a spectrum from most agree in the left to most disagree in the right.\n")
+        print( "{:^70}".format("5, 4, 3, 2, 1"))
+        print("{:^70}".format("<- Most agree   Most disagree->"))
+        print("once the tests are over, the program will calculate a tea which fits you the most!")
+        print("Proceed?")
+        print("1. Proceed   2. Go back")
+        try:
+            answer = int(input().strip())
+        except ValueError:
+            pass
+        if answer in (1,2):
+            return True
+
+
 def ask_questions():
+    pass
+
     
 if __name__ == "__main__":
     main()
