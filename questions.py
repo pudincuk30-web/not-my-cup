@@ -76,12 +76,8 @@ class Question:
 
         weighted_list = []
         print(len(options))
-        if len(options) == 1:
+        if len(options) == 1 and isinstance(options[0],(list,dict)):
             options = options[0]
-            if isinstance(options,list):
-                print("this is a list")
-            elif isinstance(options, dict):
-                print("this is a dict")
         if isinstance(options, dict):
             print("this is a dict")
         else:
