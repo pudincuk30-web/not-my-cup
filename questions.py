@@ -75,8 +75,11 @@ class Question:
         """
 
         weighted_list = []
-        if len(options) == 1 and type(options[0]) == list:
-            options = options[0]
+        if len(options) == 1:
+            if type(options[0]) == list:
+                options = options[0]
+            elif type(options[0]) == dict:
+                options = options[0]
         for option in options:
             if isinstance(option, str):
                 weighted_list.append(self.make_dict(option))
