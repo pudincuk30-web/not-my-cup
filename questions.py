@@ -76,15 +76,21 @@ class Question:
 
         weighted_list = []
         if len(options) == 1:
-            if type(options[0]) == list:
+            if isinstance(options,list):
                 options = options[0]
-            elif type(options[0]) == dict:
+            elif isinstance(options, dict):
                 options = options[0]
-        for option in options:
-            if isinstance(option, str):
-                weighted_list.append(self.make_dict(option))
-            else:
-                raise TypeError(f"Element not a string, nor a list got {type(option)} instead")
+
+        if isinstance(options, dict):
+            print("this is a dict")
+        else:
+            for option in options:
+                # this still runs regardless if it's a dict or a list
+                # make it not run if it is a dict
+                if isinstance(option, str):
+                     weighted_list.append(self.make_dict(option))
+                else:
+                    raise TypeError(f"Element not a string, nor a list got {type(option)} instead")
 
         if len(weighted_list) != 5:
             raise ValueError(
