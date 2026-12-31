@@ -31,7 +31,7 @@ def greet_user():
 def confirm_quiz():
     while True:
         print("\nWelcome to the tea quiz! \nThere will be ten questions which you will answer \nwith a spectrum from most agree in the left to most disagree in the right.\n")
-        print( "{:^70}".format("5, 4, 3, 2, 1"))
+        print( "{:^70}".format("1, 2, 3, 4, 5"))
         print("{:^70}".format("<- Most agree   Most disagree->"))
         print("once the tests are over, the program will calculate a tea which fits you the most!")
         print("Proceed?")
@@ -53,13 +53,13 @@ def ask_questions():
             for key in row:
                 if key != "QUESTIONS":
                     weight_list.append({"option": key, "weight": row[key]})
-            print(weight_list)
             question = Question(weight_list)
-            print(question.weighted)
 
             print(f"{rownum + 1}. {row["QUESTIONS"]}")
-            print("{:^70}".format("5 4 3 2 1"))
+            print("{:^70}".format("1 2 3 4 5"))
             print("{:^70}".format("<- Most agree   Most disagree->"))
+            question.set_score(int(input("Your answer: ")))
+            print(question.weighted)
         print(scores)
 
     
