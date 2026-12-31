@@ -60,7 +60,8 @@ def ask_questions():
             print("{:^70}".format("<- Most agree   Most disagree->"))
             question.set_score(int(input("Your answer: ")))
             scores.append(question)
-        print(scores)
+        score_sum = Question.sum(scores)
+        print(score_sum.weighted)
 
     
 if __name__ == "__main__":
