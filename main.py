@@ -54,6 +54,8 @@ def ask_questions():
                 if key != "QUESTIONS":
                     weight_list.append({"option": key, "weight": row[key]})
             print(weight_list)
+            question = Question(weight_list)
+            print(question.weighted)
 
             print(f"{rownum + 1}. {row["QUESTIONS"]}")
             print("{:^70}".format("5 4 3 2 1"))
