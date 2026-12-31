@@ -84,7 +84,7 @@ class Question:
             if isinstance(option, str):
                 weighted_list.append(self.make_dict(option))
             elif isinstance(option, dict):
-                formatted_dict = {"option" : option["option"], "weight" : option["weight"]}
+                formatted_dict = {"option" : option["option"], "weight" : option["weight"], "score" : 0}
                 weighted_list.append(formatted_dict)
             else:
                  raise TypeError(f"Element not a string, a list, nor a dict. Got {type(option)} instead")
