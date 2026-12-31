@@ -50,6 +50,7 @@ def ask_questions():
         for rownum, row in enumerate(questions):
             print(f"{rownum + 1}. {row["QUESTIONS"]}")
             print("{:^70}".format("5 4 3 2 1"))
+            print("{:^70}".format("<- Most agree   Most disagree->"))
 
     
 if __name__ == "__main__":
