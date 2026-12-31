@@ -52,7 +52,7 @@ def ask_questions():
             weight_list = []
             for key in row:
                 if key != "QUESTIONS":
-                    weight_list.append({"option": key, "weight": row[key]})
+                    weight_list.append({"option": key, "weight": int(row[key])})
             question = Question(weight_list)
 
             print(f"{rownum + 1}. {row["QUESTIONS"]}")
