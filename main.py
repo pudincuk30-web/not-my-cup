@@ -46,9 +46,9 @@ def confirm_quiz():
 
 def ask_questions():
     with open("question_spreadsheet.csv", newline= "") as csvfile:
-        questions = csv.reader(csvfile)
+        questions = csv.DictReader(csvfile)
         for row in questions:
-            print(f"1. {row}")
+            print(f"1. {row["QUESTIONS"]}")
             print("{:^70}".format("5 4 3 2 1"))
 
     
