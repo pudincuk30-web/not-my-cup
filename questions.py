@@ -75,15 +75,17 @@ class Question:
         """
 
         weighted_list = []
+        print(len(options))
         if len(options) == 1:
+            options = options[0]
             if isinstance(options,list):
-                options = options[0]
+                print("this is a list")
             elif isinstance(options, dict):
-                options = options[0]
-
+                print("this is a dict")
         if isinstance(options, dict):
             print("this is a dict")
         else:
+            print("this is not a dict")
             for option in options:
                 # this still runs regardless if it's a dict or a list
                 # make it not run if it is a dict
