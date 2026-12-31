@@ -78,17 +78,16 @@ class Question:
         print(len(options))
         if len(options) == 1 and isinstance(options[0],(list,dict)):
             options = options[0]
-        if isinstance(options, dict):
-            print("this is a dict")
-        else:
-            print("this is not a dict")
-            for option in options:
-                # this still runs regardless if it's a dict or a list
-                # make it not run if it is a dict
-                if isinstance(option, str):
-                     weighted_list.append(self.make_dict(option))
-                else:
-                    raise TypeError(f"Element not a string, nor a list got {type(option)} instead")
+        # now i can find a way to make sure it can fit the check
+        # append each key into weighted_list
+        for option in options:
+            if isinstance(option, str):
+                weighted_list.append(self.make_dict(option))
+            elif isinstance(option, dict):
+                formatted_dict = {"option" : option["option"], "weight" : option["weight"]}
+                weighted_list.append(formatted_dict)
+            else:
+                 raise TypeError(f"Element not a string, a list, nor a dict. Got {type(option)} instead")
 
         if len(weighted_list) != 5:
             raise ValueError(
