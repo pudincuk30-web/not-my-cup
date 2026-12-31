@@ -47,10 +47,17 @@ def confirm_quiz():
 def ask_questions():
     with open("question_spreadsheet.csv", newline= "") as csvfile:
         questions = csv.DictReader(csvfile)
+        scores = []
         for rownum, row in enumerate(questions):
+            weight_list = []
+            for key in row:
+                weight_list.append(key)
+            print(weight_list)
+            
             print(f"{rownum + 1}. {row["QUESTIONS"]}")
             print("{:^70}".format("5 4 3 2 1"))
             print("{:^70}".format("<- Most agree   Most disagree->"))
+        print(scores)
 
     
 if __name__ == "__main__":
